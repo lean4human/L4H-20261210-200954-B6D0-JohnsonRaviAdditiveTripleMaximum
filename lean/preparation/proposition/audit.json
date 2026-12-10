@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite products permit A and B to overlap. The zero vector is an allowed shift and b may equal b prime when the equation permits it.",
+      "clause": "ordered-triple-count",
+      "conclusion": "Filtering by p.1 + p.2.1 = p.2.2 and taking the finite cardinality gives the ordered count defined in the first paragraph of section 1.",
+      "definitions": "Functions from Fin n to ZMod 3 are the coordinates of the ternary vector space. The nested products store a and the two successive B entries.",
+      "dependencies": "Mathlib finite set products, filtering and cardinality implement the count. Pointwise addition on the function type uses addition in ZMod 3.",
+      "hypotheses": "The vectors in both sets belong to the same ambient space. The only test on the product members is the coordinatewise equality a plus b equals b prime.",
+      "nonvacuity": "The count is defined for every pair of finite sets of the indicated type. The vector space contains 3 to the n points, so the target cardinalities are feasible.",
+      "quantifiers": "For each dimension n and every pair of finite subsets A and B, the counter considers every ordered position tuple in A times B times B.",
+      "scope_and_credit": "This is the mixed ordered count of Johnson and Ravi in section 1, page 1. The two sets vary independently, with A equal to B allowed as a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint s = 4 is allowed. Values s = N / 3, t = 0 and t = N are excluded. For n equal to one or two the interval for s is empty.",
+      "clause": "dimension-and-sizes",
+      "conclusion": "The equality is requested at every admissible n, s and t. The auxiliary exponent is fixed uniquely by the two inequalities in the next clause.",
+      "definitions": "N is three to the n and is the number of points of the finite ambient space. The variables s and t prescribe the sizes of the shift set and translated set.",
+      "dependencies": "Since n is positive, 3 to the n is divisible by 3 and natural division is exact. The original integer parameters are all positive here.",
+      "hypotheses": "The exact inequalities are 1 ≤ n, 4 ≤ s, s < N / 3, 0 < t and t < N. The next line adds the least-power and remainder conditions.",
+      "nonvacuity": "For instance n = 3, s = 4 and t = 1 meet these inequalities and have the required positive remainder modulo h = 9.",
+      "quantifiers": "The opening binder is universal in n, s, t and the auxiliary k. The implications range over all choices satisfying the paper conditions.",
+      "scope_and_credit": "The range comes from section 1 and Problem 7.1, with its strict bounds. It includes all admissible shift sizes in the published question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When s is a power of three, the current power is allowed to equal s. Equality with the previous power is excluded by its strict comparison.",
+      "clause": "least-power-of-three",
+      "conclusion": "The guarded h is exactly the h sub s of equation (9). It is the same h used for the residue and the formula for the proposed endpoint.",
+      "definitions": "The powers are strictly increasing. With h = 3^k the guards say that the previous power is below s and the current power is at least s.",
+      "dependencies": "This uses the strict monotonicity of the powers of three and equation (9) in section 4. Also k ≥ 2 makes h / 3 exact.",
+      "hypotheses": "The condition 4 ≤ s eliminates k = 0 and k = 1 via s ≤ h. Thus k − 1 is the actual predecessor in the strict lower bound.",
+      "nonvacuity": "Every positive s has a least power of three at least s since the powers grow without bound. For s = 4 it is nine with k = 2.",
+      "quantifiers": "The exponent k ranges over natural numbers and appears under the two least-power guards, which select a unique k for each admissible s.",
+      "scope_and_credit": "The least power is the authors’ original definition at page 9, equation (9), and is used explicitly in Problem 7.1 on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t < h the quotient is zero and r equals t. Multiples of h have remainder zero and are excluded. Remainder h − 1 is allowed.",
+      "clause": "euclidean-remainder",
+      "conclusion": "The r in the coefficient and in the endpoint expression is exactly the unique positive remainder used by the paper.",
+      "definitions": "The local r := t % h is the Euclidean remainder. Taking m to be the natural quotient t / h recovers the decomposition t = mh + r.",
+      "dependencies": "The correspondence uses ordinary quotient and remainder for positive natural modulus. It accounts for the paper’s quotient without adding a choice.",
+      "hypotheses": "The modulus is a positive power of three. Its remainder is strictly below h, so the remaining condition 0 < r expresses that h does not divide t.",
+      "nonvacuity": "The admissible example n = 3, s = 4 and t = 1 gives h = 9 and r = 1. Thus the positive remainder guard can hold.",
+      "quantifiers": "For each already admissible n, s, t and selected k, the local r is determined by t and h. The quotient m is also determined by them.",
+      "scope_and_credit": "The divisor and remainder assumptions are from the first two lines of Johnson and Ravi’s Problem 7.1 on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is allowed whenever attained. Pairs with overlapping sets, equal sets when the sizes allow it or a zero shift are included in the same order comparison.",
+      "clause": "greatest-attainable-count",
+      "conclusion": "IsGreatest asserts membership of the proposed value and that every member is at most that value. Together these express the equality to g sub n.",
+      "definitions": "The set consists of z in the integers equal to a natural ordered triple count after embedding, for pairs with A.card equal to s and B.card equal to t.",
+      "dependencies": "Section 1 defines g sub n as the maximum of the finite spectrum. Mathlib IsGreatest spells out the membership and upper bound conditions.",
+      "hypotheses": "Membership demands both prescribed cardinalities and the exact ordered counter. It uses the already guarded parameters of the surrounding proposition.",
+      "nonvacuity": "The ambient space has N points and both prescribed sizes are less than N. Therefore a pair of these cardinalities can be chosen independently.",
+      "quantifiers": "The existential A and B in set membership give an attaining pair. The greatest-element comparison is universal over all members of the attainable set.",
+      "scope_and_credit": "The maximum is the authors’ endpoint of the entire spectrum at fixed sizes. Proposition 5.1 provides attainment in the full original range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If s equals h the correction term vanishes. At r = h / 3 the coefficient is zero, and at r = 2h / 3 the two linear entries in the maximum coincide.",
+      "clause": "candidate-formula",
+      "conclusion": "The expression is s multiplied by the difference t minus r, plus r squared, minus the product of h minus s and c. IsGreatest makes this the exact upper endpoint.",
+      "definitions": "The nested maxima in c pick the maximum of zero, r minus h divided by three and twice r minus h. The integer coercions preserve signed subtraction.",
+      "dependencies": "The coefficient agrees with the three terms displayed in Problem 7.1. Integer arithmetic expresses the candidate before it is compared with attainable counts.",
+      "hypotheses": "The least-power conditions force k ≥ 2 and h is divisible by three. Thus the natural quotient h / 3 in the formula equals its mathematical integer value.",
+      "nonvacuity": "For n = 3, s = 4 and t = 1 the formula is defined and evaluates to 1, with h = 9, r = 1 and c = 0.",
+      "quantifiers": "At each admissible choice, the endpoint is the specific displayed arithmetic value calculated from that s, t, h and r.",
+      "scope_and_credit": "Problem 7.1 asks for equality throughout its range. Proposition 5.1 supplies attainment, while Theorem 5.3 and the fixed Trureturing declarations document partial sharpness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05e9b4b984b34a2fb0838a3637f8878485f74cadfff0ec29b60830f9f430e366",
+  "repository": "lean4human/L4H-20261210-200954-B6D0-JohnsonRaviAdditiveTripleMaximum",
+  "reviewer_operation": "site-review-WZ7VX0g0eODXfhvLsvvLlnawt4eL4zMF57PmBIVwMMQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean state all of Problem 7.1 from arXiv:2611.37848v1, page 16. The audited clauses track the ordered count, the precise parameter range, the least power, the Euclidean remainder, the attainment and upper bound obligations, and every term of the proposed value. The paper defines the ordered spectrum in section 1 and the least power in section 4. Proposition 5.1 supplies the general attaining construction and the cited fixed formalizations establish exact maxima only on specified subranges.",
+  "source_digest": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37",
+  "target_id": "proposition"
+}
