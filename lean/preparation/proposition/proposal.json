@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For subsets $A,B\\subseteq\\mathbb{F}_3^n$ with $|A|=s$ and $|B|=t$, count the ordered triples $(a,b,b^\\prime)\\in A\\times B\\times B$ satisfying $a+b=b^\\prime$.",
+      "id": "ordered-triple-count",
+      "lean_fragment": "def johnsonRaviOrderedTripleCount {n : ℕ}\n    (A B : Finset (Fin n → ZMod 3)) : ℕ :=\n  ((A.product (B.product B)).filter fun p => p.1 + p.2.1 = p.2.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,s,t$ be integers with $n\\ge1$. Set $N=3^n$ and assume $4\\le s<N/3$ and $0<t<N$.",
+      "id": "dimension-and-sizes",
+      "lean_fragment": "  ∀ n s t k : ℕ,\n    let N : ℕ := 3 ^ n\n    let h : ℕ := 3 ^ k\n    let r : ℕ := t % h\n    let c : ℤ := max 0 (max ((r : ℤ) - ((h / 3 : ℕ) : ℤ))\n      (2 * (r : ℤ) - (h : ℤ)))\n    1 ≤ n → 4 ≤ s → s < N / 3 → 0 < t → t < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h=h_s=3^k$ be the least power of $3$ at least $s$.",
+      "id": "least-power-of-three",
+      "lean_fragment": "    let h : ℕ := 3 ^ k\n    let r : ℕ := t % h\n    let c : ℤ := max 0 (max ((r : ℤ) - ((h / 3 : ℕ) : ℤ))\n      (2 * (r : ℤ) - (h : ℤ)))\n    1 ≤ n → 4 ≤ s → s < N / 3 → 0 < t → t < N →\n      3 ^ (k - 1) < s → s ≤ h → 0 < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $h\\nmid t$ and write $t=mh+r$ with $0<r<h$.",
+      "id": "euclidean-remainder",
+      "lean_fragment": "    let r : ℕ := t % h\n    let c : ℤ := max 0 (max ((r : ℤ) - ((h / 3 : ℕ) : ℤ))\n      (2 * (r : ℤ) - (h : ℤ)))\n    1 ≤ n → 4 ≤ s → s < N / 3 → 0 < t → t < N →\n      3 ^ (k - 1) < s → s ≤ h → 0 < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality requires both a pair attaining the displayed value and an upper bound for all pairs of the given sizes.",
+      "id": "greatest-attainable-count",
+      "lean_fragment": "      IsGreatest\n        {z : ℤ | ∃ A B : Finset (Fin n → ZMod 3),\n          A.card = s ∧ B.card = t ∧ (johnsonRaviOrderedTripleCount A B : ℤ) = z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$g_n(s,t)=s(t-r)+r^2-(h-s)c_k(r),\\qquad c_k(r)=\\max\\{0,r-h/3,2r-h\\}.$$",
+      "id": "candidate-formula",
+      "lean_fragment": "    let c : ℤ := max 0 (max ((r : ℤ) - ((h / 3 : ℕ) : ℤ))\n      (2 * (r : ℤ) - (h : ℤ)))\n    1 ≤ n → 4 ≤ s → s < N / 3 → 0 < t → t < N →\n      3 ^ (k - 1) < s → s ≤ h → 0 < r →\n      IsGreatest\n        {z : ℤ | ∃ A B : Finset (Fin n → ZMod 3),\n          A.card = s ∧ B.card = t ∧ (johnsonRaviOrderedTripleCount A B : ℤ) = z}\n        ((s : ℤ) * ((t : ℤ) - (r : ℤ)) + (r : ℤ) ^ 2 -\n          ((h : ℤ) - (s : ℤ)) * c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-403abc71ae0dafcf3089f9e1484b356c60f9b7fd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the ternary vector space by coordinate functions, counts ordered triples by a finite product filter and expresses the proposed maximum by attainment and a universal upper bound.",
+      "credit": "Laura Johnson and Ananthakrishnan Ravi posed Problem 7.1 on page 16 of their 2026 arXiv preprint. They gave the general construction and some exact cases. The fixed Trureturing development establishes further parameter ranges.",
+      "motivation": "Counting ordered additive triples measures the total overlap of a set with its translates. Johnson and Ravi ask whether their explicit construction gives the maximum throughout the remaining upper-endpoint range.",
+      "statement": "For subsets $A,B\\subseteq\\mathbb{F}_3^n$ with $|A|=s$ and $|B|=t$, count the ordered triples $(a,b,b^\\prime)\\in A\\times B\\times B$ satisfying $a+b=b^\\prime$. Let $g_n(s,t)$ be the maximum of this count as $A,B$ vary. For every admissible $n,s,t$, is the following equality true?\n\n$$g_n(s,t)=s(t-r)+r^2-(h-s)c_k(r),\\qquad c_k(r)=\\max\\{0,r-h/3,2r-h\\}.$$",
+      "title": "Johnson–Ravi Problem 7.1 on the maximum number of additive triples over the field of three elements"
+    },
+    "zh": {
+      "contribution": "Lean 用坐标函数表示三元素有限域上的向量，以有限集合的笛卡尔积过滤计数有序三元组，并同时要求所给数值可达及其对所有合格集合对的上界性质。",
+      "credit": "Laura Johnson 和 Ananthakrishnan Ravi 在其 2026 年预印本第 16 页提出问题 7.1，并给出一般构造及部分精确情形。Trureturing 的固定提交覆盖了若干额外参数范围。",
+      "motivation": "有序加法三元组的数目等于集合与指定平移的交集大小之和。Johnson 和 Ravi 询问，他们的显式构造是否在剩余的整个参数范围内达到谱的上端点。",
+      "statement": "设 $A,B\\subseteq\\mathbb{F}_3^n$，且 $|A|=s$、$|B|=t$。计数满足 $a+b=b^\\prime$ 的有序三元组 $(a,b,b^\\prime)\\in A\\times B\\times B$。记 $g_n(s,t)$ 为 $A,B$ 变化时这个计数的最大值。对所有满足下列假设的 $n,s,t$，是否都有下式？\n\n$$g_n(s,t)=s(t-r)+r^2-(h-s)c_k(r),\\qquad c_k(r)=\\max\\{0,r-h/3,2r-h\\}.$$",
+      "title": "三元素有限域向量空间的加法三元组最大数目（Johnson–Ravi 问题 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200954-B6D0-JohnsonRaviAdditiveTripleMaximum",
+  "review_scope": {
+    "boundary_cases": "The strict upper size bounds and positive remainder match the source. An exact power s is allowed, and sets and triple entries may coincide where the defining equation holds.",
+    "correspondence": {
+      "conclusion": "The integer value in IsGreatest is in the set of attainable counts and bounds that set above. This is exactly the proposed identity for the maximum.",
+      "correspondence": "The product filter counts a, b and b prime in order, the cardinality tests impose the stated sizes, and the residue and integer casts implement the arithmetic in the original formula.",
+      "definitions": "Section 1 gives the ordered triple count, attainable spectrum and maximum. Section 4 equation (9) gives the least power, and Problem 7.1 gives its remainder and coefficient.",
+      "hypotheses": "The guarded natural numbers express positive dimension, the precise strict size bounds, the unique least power of three at least s and a nonzero remainder.",
+      "reviewer": "site-review-WZ7VX0g0eODXfhvLsvvLlnawt4eL4zMF57PmBIVwMMQ",
+      "scope": "The claim covers the entire original range. The complementary lower endpoint follows by Proposition 2.2. Problem 7.6 and the full-spectrum question ask for sets of attainable values.",
+      "source_statement": "Johnson and Ravi, The additive triple spectrum in the ternary vector space, arXiv:2611.37848v1, section 7.1, Problem 7.1, page 16, asks for the displayed equality for all admissible parameters."
+    },
+    "dependencies": "The correspondence uses the definitions in sections 1 and 4, the statement in section 7.1 and standard finite sets, arithmetic and IsGreatest from Mathlib.",
+    "domains": "Fin n to ZMod 3 is the ternary vector space with coordinatewise addition. The sets are finite subsets and the counts are embedded from the naturals into the integers.",
+    "nonvacuity": "For n = 3, s = 4 and t = 1 the guards hold with k = 2 and remainder 1. Independently, both cardinalities are feasible whenever all the guards hold.",
+    "preparer": "site-publication-403abc71ae0dafcf3089f9e1484b356c60f9b7fd",
+    "reviewer": "site-review-WZ7VX0g0eODXfhvLsvvLlnawt4eL4zMF57PmBIVwMMQ",
+    "source_sha256": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37",
+    "target_digest": "8f2e83cd9246f693a359a08b6c6dd311e64eb68360cf9548b677ffcde0f65335"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Johnson",
+      "Ananthakrishnan Ravi"
+    ],
+    "locator": "§7.1, Problem 7.1, p. 16. The additive triple spectrum and its maximum are defined in §1, pp. 1–3. The least power of three is defined in §4, Eq. (9), p. 9.",
+    "path": "README.md",
+    "prior_credit": "Johnson and Ravi construct pairs attaining the proposed value in Proposition 5.1 and prove equality in some cases in Theorem 5.3 and Remarks 5.4–5.5. At Trureturing commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, the attached fixed dossier and Blueprint locate exact maxima for $4\\le s\\le27$, for $28\\le s\\le81$ and $2\\le\\min\\{r,81-r\\}\\le26$, and for $s\\in\\{29,30\\}$ at residues $27$ and $54$ modulo $81$, under the paper’s hypotheses. These results cover only part of the parameter range in Problem 7.1.",
+    "revision": "403abc71ae0dafcf3089f9e1484b356c60f9b7fd",
+    "sha256": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37"
+  },
+  "source_digest": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37",
+  "sources": {
+    "README.md": {
+      "sha256": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Order.Bounds.Basic\n\n/-- The ordered triples in \\(A \\times B \\times B\\) with \\(a + b = b'\\). -/\ndef johnsonRaviOrderedTripleCount {n : ℕ}\n    (A B : Finset (Fin n → ZMod 3)) : ℕ :=\n  ((A.product (B.product B)).filter fun p => p.1 + p.2.1 = p.2.2).card\n\n/-- Johnson–Ravi, arXiv:2611.37848v1, Problem 7.1 in its full parameter range. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n s t k : ℕ,\n    let N : ℕ := 3 ^ n\n    let h : ℕ := 3 ^ k\n    let r : ℕ := t % h\n    let c : ℤ := max 0 (max ((r : ℤ) - ((h / 3 : ℕ) : ℤ))\n      (2 * (r : ℤ) - (h : ℤ)))\n    1 ≤ n → 4 ≤ s → s < N / 3 → 0 < t → t < N →\n      3 ^ (k - 1) < s → s ≤ h → 0 < r →\n      IsGreatest\n        {z : ℤ | ∃ A B : Finset (Fin n → ZMod 3),\n          A.card = s ∧ B.card = t ∧ (johnsonRaviOrderedTripleCount A B : ℤ) = z}\n        ((s : ℤ) * ((t : ℤ) - (r : ℤ)) + (r : ℤ) ^ 2 -\n          ((h : ℤ) - (s : ℤ)) * c)\n",
+    "state": "preparing",
+    "target_digest": "8f2e83cd9246f693a359a08b6c6dd311e64eb68360cf9548b677ffcde0f65335"
+  },
+  "target_id": "proposition"
+}

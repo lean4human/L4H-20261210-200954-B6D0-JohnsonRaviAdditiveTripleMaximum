@@ -24,6 +24,30 @@
           "value": "该等式将确定一个集合与指定数量的平移集合的重叠数之和的最大值。由命题 2.2，还可得到平移集合取补后对应大小的谱下端点。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict upper size bounds and positive remainder match the source. An exact power s is allowed, and sets and triple entries may coincide where the defining equation holds.",
+        "correspondence": {
+          "conclusion": "The integer value in IsGreatest is in the set of attainable counts and bounds that set above. This is exactly the proposed identity for the maximum.",
+          "correspondence": "The product filter counts a, b and b prime in order, the cardinality tests impose the stated sizes, and the residue and integer casts implement the arithmetic in the original formula.",
+          "definitions": "Section 1 gives the ordered triple count, attainable spectrum and maximum. Section 4 equation (9) gives the least power, and Problem 7.1 gives its remainder and coefficient.",
+          "hypotheses": "The guarded natural numbers express positive dimension, the precise strict size bounds, the unique least power of three at least s and a nonzero remainder.",
+          "reviewer": "site-review-WZ7VX0g0eODXfhvLsvvLlnawt4eL4zMF57PmBIVwMMQ",
+          "scope": "The claim covers the entire original range. The complementary lower endpoint follows by Proposition 2.2. Problem 7.6 and the full-spectrum question ask for sets of attainable values.",
+          "source_statement": "Johnson and Ravi, The additive triple spectrum in the ternary vector space, arXiv:2611.37848v1, section 7.1, Problem 7.1, page 16, asks for the displayed equality for all admissible parameters."
+        },
+        "dependencies": "The correspondence uses the definitions in sections 1 and 4, the statement in section 7.1 and standard finite sets, arithmetic and IsGreatest from Mathlib.",
+        "domains": "Fin n to ZMod 3 is the ternary vector space with coordinatewise addition. The sets are finite subsets and the counts are embedded from the naturals into the integers.",
+        "evidence": {
+          "audit_sha256": "a038cbb565957470e76fedddf869475ee7a5cc4ae2a76394570e4576ebb7747c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05e9b4b984b34a2fb0838a3637f8878485f74cadfff0ec29b60830f9f430e366"
+        },
+        "nonvacuity": "For n = 3, s = 4 and t = 1 the guards hold with k = 2 and remainder 1. Independently, both cardinalities are feasible whenever all the guards hold.",
+        "preparer": "site-publication-403abc71ae0dafcf3089f9e1484b356c60f9b7fd",
+        "reviewer": "site-review-WZ7VX0g0eODXfhvLsvvLlnawt4eL4zMF57PmBIVwMMQ",
+        "source_sha256": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37",
+        "target_digest": "8f2e83cd9246f693a359a08b6c6dd311e64eb68360cf9548b677ffcde0f65335"
+      },
       "source": {
         "authors": [
           "Laura Johnson",
@@ -35,7 +59,7 @@
         "revision": "403abc71ae0dafcf3089f9e1484b356c60f9b7fd",
         "sha256": "4ee2dbc6817fd136efd881761b14e17147e05533ef4ae537377c6dbe3ef6ac37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f2e83cd9246f693a359a08b6c6dd311e64eb68360cf9548b677ffcde0f65335"
     }
   }
